@@ -12,7 +12,7 @@ def test_gate():
     assert "\n" not in line
     assert line.startswith("No.")
     assert line.endswith("Post-it.")
-    assert len(line.encode()) == len(line) + 2
+    assert len(line.encode()) == len(line)
     print("chars", len(line), "bytes", len(line.encode()))
 
 

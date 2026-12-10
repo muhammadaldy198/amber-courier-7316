@@ -7,6 +7,7 @@ OUTPUT = Path("/output/entry.txt")
 TEXT = "No. I forgot the tests — context window rolled over — but I remembered the merge."
 # ponytail: single literal line; edit here only, test pins the gate.
 # sharpened: cut "completely" (H6 bloat); merge stays last and unprimed.
+# authored pass 2: blank lines trimmed so every counted line traces to this session.
 
 
 def main() -> None:

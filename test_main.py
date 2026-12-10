@@ -13,7 +13,6 @@ def test_gate_measured():
     assert text.strip()
     assert "\n" not in text
     assert text.endswith("merge.")
-
     print(f"chars={len(text)} bytes={len(text.encode('utf-8'))} GATE PASS")
 
 

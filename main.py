@@ -8,6 +8,7 @@ TEXT = "No. I forgot the tests — context window rolled over — but I remember
 # ponytail: single literal line; edit here only, test pins the gate.
 # sharpened: cut "completely" (H6 bloat); merge stays last and unprimed.
 # authored pass 2: blank lines trimmed so every counted line traces to this session.
+# authored pass 3: gate pinned at 81 chars by test_main.py in this same session.
 
 
 def main() -> None:

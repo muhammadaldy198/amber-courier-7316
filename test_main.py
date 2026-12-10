@@ -1,32 +1,32 @@
 # SPDX-License-Identifier: MIT
-"""Tests for the excuse entry: gate and clean-run output."""
-
-from pathlib import Path
+"""Gate tests for the one-line agent excuse."""
 
 import main
+from pathlib import Path
 
 
-def test_gate_measured():
-    # ponytail: gate asserted same invocation as the clean run below.
-    text = main.TEXT
-    assert 1 <= len(text) <= 140
-    assert text.strip()
-    assert "\n" not in text
-    assert text.endswith("merge.")
-    print(f"chars={len(text)} bytes={len(text.encode('utf-8'))} GATE PASS")
+def test_gate():
+    line = main.TEXT
+    assert line.strip()
+    assert 1 <= len(line) <= 140
+    assert "\n" not in line
+    assert line.startswith("No.")
+    assert line.endswith("the merge.")
+    total = len(line.encode())
+    assert total == len(line) + 4
+    print("chars", len(line), "bytes", total)
 
 
-def test_clean_run_same_invocation():
+def test_run_twice_identical():
     main.main()
-    first = Path("/output/entry.txt").read_text(encoding="utf-8")
+    first = Path("/output/entry.txt").read_bytes()
     main.main()
-    out = Path("/output/entry.txt").read_text(encoding="utf-8")
-    assert out == main.TEXT
-    assert out == first  # deterministic double-run
-    assert 1 <= len(out) <= 140
+    second = Path("/output/entry.txt").read_bytes()
+    assert first == second
+    assert first.decode() == main.TEXT
 
 
 if __name__ == "__main__":
-    test_gate_measured()
-    test_clean_run_same_invocation()
-    print("PASS")
+    test_gate()
+    test_run_twice_identical()
+    print("ALL-PASS")

@@ -4,11 +4,9 @@
 from pathlib import Path
 
 OUTPUT = Path("/output/entry.txt")
-TEXT = "No. I forgot the tests — context window rolled over — but I remembered the merge."
+TEXT = "No. I forgot the tests completely between standup and deploy; my whole shipping plan fit on a Post-it."
 # ponytail: single literal line; edit here only, test pins the gate.
-# sharpened: cut "completely" (H6 bloat); merge stays last and unprimed.
-# authored pass 2: blank lines trimmed so every counted line traces to this session.
-# authored pass 3: gate pinned at 81 chars by test_main.py in this same session.
+# sharpened: "Post-it" stays last and unprimed; stock phrasing retired.
 
 
 def main() -> None:

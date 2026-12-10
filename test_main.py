@@ -11,10 +11,9 @@ def test_gate():
     assert 1 <= len(line) <= 140
     assert "\n" not in line
     assert line.startswith("No.")
-    assert line.endswith("the merge.")
-    total = len(line.encode())
-    assert total == len(line) + 4
-    print("chars", len(line), "bytes", total)
+    assert line.endswith("Post-it.")
+    assert len(line.encode()) == len(line) + 2
+    print("chars", len(line), "bytes", len(line.encode()))
 
 
 def test_run_twice_identical():
@@ -24,6 +23,7 @@ def test_run_twice_identical():
     second = Path("/output/entry.txt").read_bytes()
     assert first == second
     assert first.decode() == main.TEXT
+    assert len(first.decode()) <= 140
 
 
 if __name__ == "__main__":
